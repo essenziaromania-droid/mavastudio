@@ -50,7 +50,7 @@ export default function PricingPage() {
                 </Link>
               )}
             </div>
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className={cn("grid gap-6", g.items.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3")}>
               {g.items.map((p) => {
                 const wide = g.items.length === 1;
                 return (
@@ -62,7 +62,7 @@ export default function PricingPage() {
                   <p className="mt-2 text-sm text-body">{p.text}</p>
                   <div className="mt-5 flex items-baseline gap-1.5">
                     {!p.onRequest && <span className="text-sm text-body">{t.from}</span>}
-                    <span className={cn("font-display font-extrabold text-ink", p.onRequest ? "text-2xl" : "text-3xl")}>{p.price}</span>
+                    <span className="font-display text-3xl font-extrabold text-ink">{p.price}</span>
                     {p.unit && <span className="text-sm text-body">{p.unit}</span>}
                   </div>
                   <Includes items={p.items} wide={wide} more={t.more} />
