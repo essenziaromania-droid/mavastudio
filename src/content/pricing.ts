@@ -69,6 +69,16 @@ const RO = {
       ],
     },
     {
+      icon: "play",
+      color: "pink",
+      title: "Editare video",
+      sub: "Din materialele tale filmate. Preț pe minut de video final.",
+      service: "editare-video",
+      items: [
+        { name: "Editare video", type: "video", price: "25 lei", unit: "/ minut", text: "Din materialele tale facem clipuri pentru Reels, TikTok, Shorts și YouTube.", items: ["Preț pe minut de video final", "Subtitrări și text pe ecran", "Muzică, tranziții și corecție de culoare"] },
+      ],
+    },
+    {
       icon: "film",
       color: "pink",
       title: "Producție video cu AI",
@@ -98,12 +108,11 @@ const RO = {
     {
       icon: "camera",
       color: "purple",
-      title: "Poze de produs și editare video",
-      sub: "Pe proiect sau ca pachet lunar.",
+      title: "Poze de produs cu AI",
+      sub: "Preț pe imagine livrată. Pentru volume mari se oferă tarife personalizate.",
       service: "foto-video-produs-ai",
       items: [
-        { name: "Poze de produs cu AI", type: "ai", price: "600 lei", text: "Imagini de prezentare și lifestyle, fără ședință foto.", items: ["10 imagini pentru un produs", "Pentru site, magazin și reclame", "2 runde de modificări", "Livrare în 7 zile lucrătoare"] },
-        { name: "Editare video", type: "video", price: "25 lei", unit: "/ minut", text: "Din materialele tale facem clipuri pentru Reels, TikTok, Shorts și YouTube.", items: ["Preț pe minut de video final", "Subtitrări și text pe ecran", "Muzică, tranziții și corecție de culoare"] },
+        { name: "Poze de produs cu AI", type: "ai", price: "2,5 lei", unit: "/ imagine", text: "Imagini de prezentare și lifestyle pentru produsele tale, fără ședință foto.", items: ["Preț pe imagine livrată", "Imagini de prezentare și lifestyle", "Pentru site, magazin online și reclame", "2 runde de modificări", "Livrare în 7 zile lucrătoare"] },
       ],
     },
     {
@@ -176,6 +185,16 @@ const EN: typeof RO = {
       ],
     },
     {
+      icon: "play",
+      color: "pink",
+      title: "Video editing",
+      sub: "From your own footage. Priced per minute of final video.",
+      service: "editare-video",
+      items: [
+        { name: "Video editing", type: "video", price: "€5", unit: "/ minute", text: "We turn your footage into videos for Reels, TikTok, Shorts and YouTube.", items: ["Price per minute of final video", "Subtitles and on-screen text", "Music, transitions and colour correction"] },
+      ],
+    },
+    {
       icon: "film",
       color: "pink",
       title: "AI video production",
@@ -205,12 +224,11 @@ const EN: typeof RO = {
     {
       icon: "camera",
       color: "purple",
-      title: "Product photos and video editing",
-      sub: "Per project or as a monthly package.",
+      title: "AI product photos",
+      sub: "Priced per delivered image. Custom rates for large volumes.",
       service: "foto-video-produs-ai",
       items: [
-        { name: "AI product photos", type: "ai", price: "€120", text: "Product and lifestyle images, without a photo shoot.", items: ["10 images for one product", "For website, store and ads", "2 rounds of changes", "Delivered in 7 working days"] },
-        { name: "Video editing", type: "video", price: "€5", unit: "/ minute", text: "We turn your footage into videos for Reels, TikTok, Shorts and YouTube.", items: ["Price per minute of final video", "Subtitles and on-screen text", "Music, transitions and colour correction"] },
+        { name: "AI product photos", type: "ai", price: "€0.50", unit: "/ image", text: "Product and lifestyle images for your products, without a photo shoot.", items: ["Price per delivered image", "Product and lifestyle images", "For website, online store and ads", "2 rounds of changes", "Delivered in 7 working days"] },
       ],
     },
     {
