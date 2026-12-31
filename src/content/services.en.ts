@@ -380,6 +380,17 @@ export const SERVICES_EN: Service[] = [
         ],
       },
       {
+        type: "cards",
+        title: "Filming and video creation",
+        sub: "No footage yet? We film it, then edit it. Pricing is on request, based on the distance and what you need.",
+        columns: 3,
+        items: [
+          { icon: "pin", color: "blue", title: "We film at your location", text: "We come to your office, shop or restaurant and film for Reels, TikTok, YouTube Shorts and long-form videos." },
+          { icon: "headphones", color: "purple", title: "Podcasts in our studio", text: "You come to our studio for podcast-style or interview videos, ready to publish on YouTube and social media." },
+          { icon: "captions", color: "pink", title: "Complete editing", text: "Editing, subtitles, on-screen text, music and colour correction, for every format you need." },
+        ],
+      },
+      {
         type: "video-examples",
         title: "Video examples",
         sub: "A selection of video projects created for brands across different industries.",

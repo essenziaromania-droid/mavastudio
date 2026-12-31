@@ -15,6 +15,8 @@ export type PriceItem = {
   text: string;
   items: string[];
   popular?: boolean;
+  /** Prețul se stabilește la cerere: se afișează fără „de la”. */
+  onRequest?: boolean;
   /** Textul butonului, dacă diferă de „Cere ofertă”. */
   cta?: string;
 };
@@ -71,11 +73,12 @@ const RO = {
     {
       icon: "play",
       color: "pink",
-      title: "Editare video",
-      sub: "Din materialele tale filmate. Preț pe minut de video final.",
+      title: "Filmare și editare video",
+      sub: "Edităm materialele tale sau venim noi să filmăm, la tine sau în studioul nostru.",
       service: "editare-video",
       items: [
         { name: "Editare video", type: "video", price: "25 lei", unit: "/ minut", text: "Din materialele tale facem clipuri pentru Reels, TikTok, Shorts și YouTube.", items: ["Preț pe minut de video final", "Subtitrări și text pe ecran", "Muzică, tranziții și corecție de culoare"] },
+        { name: "Filmare și editare video", type: "video", price: "Preț la cerere", onRequest: true, text: "Venim la locația afacerii tale și filmăm sau vii tu în studioul nostru pentru videoclipuri tip podcast. Apoi edităm totul.", items: ["Filmare la locația afacerii tale", "Videoclipuri tip podcast în studioul nostru", "Reels, TikTok, YouTube Shorts și videoclipuri lungi", "Editare, subtitrări și text pe ecran", "Muzică, tranziții și corecție de culoare", "Prețul depinde de distanță și de ce îți dorești"] },
       ],
     },
     {
@@ -187,11 +190,12 @@ const EN: typeof RO = {
     {
       icon: "play",
       color: "pink",
-      title: "Video editing",
-      sub: "From your own footage. Priced per minute of final video.",
+      title: "Filming and video editing",
+      sub: "We edit your footage, or we film it for you, at your place or in our studio.",
       service: "editare-video",
       items: [
         { name: "Video editing", type: "video", price: "€5", unit: "/ minute", text: "We turn your footage into videos for Reels, TikTok, Shorts and YouTube.", items: ["Price per minute of final video", "Subtitles and on-screen text", "Music, transitions and colour correction"] },
+        { name: "Filming and video editing", type: "video", price: "Price on request", onRequest: true, text: "We come to your business location to film, or you come to our studio for podcast-style videos. Then we edit everything.", items: ["Filming at your business location", "Podcast-style videos in our studio", "Reels, TikTok, YouTube Shorts and long-form videos", "Editing, subtitles and on-screen text", "Music, transitions and colour correction", "The price depends on the distance and what you need"] },
       ],
     },
     {

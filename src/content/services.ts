@@ -411,6 +411,17 @@ export const SERVICES: Service[] = [
         ],
       },
       {
+        type: "cards",
+        title: "Filmare și creare video",
+        sub: "Nu ai materiale filmate? Le filmăm noi, apoi le edităm. Prețul se stabilește la cerere, în funcție de distanță și de ce îți dorești.",
+        columns: 3,
+        items: [
+          { icon: "pin", color: "blue", title: "Filmăm la locația ta", text: "Venim la sediul, magazinul sau restaurantul tău și filmăm pentru Reels, TikTok, YouTube Shorts și videoclipuri lungi." },
+          { icon: "headphones", color: "purple", title: "Podcast în studioul nostru", text: "Vii la noi în studio pentru videoclipuri tip podcast sau interviu, gata de publicat pe YouTube și rețelele sociale." },
+          { icon: "captions", color: "pink", title: "Editare completă", text: "Montaj, subtitrări, text pe ecran, muzică și corecție de culoare, pentru fiecare format de care ai nevoie." },
+        ],
+      },
+      {
         type: "video-examples",
         title: "Exemple de videoclipuri",
         sub: "O selecție de proiecte video create pentru branduri din industrii diferite.",

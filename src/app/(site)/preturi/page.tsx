@@ -61,8 +61,8 @@ export default function PricingPage() {
                   <h3 className="text-xl font-extrabold">{p.name}</h3>
                   <p className="mt-2 text-sm text-body">{p.text}</p>
                   <div className="mt-5 flex items-baseline gap-1.5">
-                    <span className="text-sm text-body">{t.from}</span>
-                    <span className="font-display text-3xl font-extrabold text-ink">{p.price}</span>
+                    {!p.onRequest && <span className="text-sm text-body">{t.from}</span>}
+                    <span className={cn("font-display font-extrabold text-ink", p.onRequest ? "text-2xl" : "text-3xl")}>{p.price}</span>
                     {p.unit && <span className="text-sm text-body">{p.unit}</span>}
                   </div>
                   <Includes items={p.items} wide={wide} more={t.more} />
