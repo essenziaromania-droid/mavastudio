@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
             </h1>
             <p className={cn("mt-6 max-w-xl leading-relaxed", s.sublead ? "text-xl text-ink-2" : "text-lg text-body")}>{s.lead}</p>
             {s.sublead && <p className="mt-3 max-w-xl text-body">{s.sublead}</p>}
-            <HeroButtons secondary={s.secondary.label} secondaryHref={s.secondary.href} locale={locale} />
+            <HeroButtons primary={s.primary?.label} primaryHref={s.primary?.href} secondary={s.secondary.label} secondaryHref={s.secondary.href} locale={locale} />
             {settings.show_stats && <Stats items={s.stats} />}
           </div>
           <ServiceHeroVisual type={s.hero} lang={locale} />
@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
         <Section key={i} sec={sec} first={i === 0} locale={locale} />
       ))}
 
-      <CtaBand title={s.cta.title} text={s.cta.text} button={s.cta.button} locale={locale} />
+      <CtaBand title={s.cta.title} text={s.cta.text} button={s.cta.button} href={s.primary?.href} locale={locale} />
     </>
   );
 }

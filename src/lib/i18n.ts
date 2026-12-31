@@ -31,6 +31,7 @@ export const SERVICE_SLUGS: Record<string, string> = {
   "dezvoltare-website-uri": "website-development",
   "platforme-saas": "saas-platforms",
   "crm-automatizari": "crm-automation",
+  "agenti-ai": "ai-agents",
   "foto-video-produs-ai": "ai-product-photo-video",
   "editare-video": "video-editing",
   "administrare-social-media": "social-media-management",

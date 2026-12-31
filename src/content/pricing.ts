@@ -15,6 +15,8 @@ export type PriceItem = {
   text: string;
   items: string[];
   popular?: boolean;
+  /** Textul butonului, dacă diferă de „Cere ofertă”. */
+  cta?: string;
 };
 
 export type PriceGroup = {
@@ -25,11 +27,13 @@ export type PriceGroup = {
   /** Pagina serviciului (slug românesc) pentru „Detalii”. */
   service?: string;
   items: PriceItem[];
+  /** Condiții afișate sub cardurile grupei. */
+  conditions?: { title: string; items: string[] };
 };
 
 const RO = {
   metaTitle: "Prețuri",
-  metaDescription: "Prețuri de pornire pentru site-uri, magazine online, administrare social media, poze și clipuri de produs, editare video și CRM.",
+  metaDescription: "Prețuri de pornire pentru site-uri, magazine online, administrare social media, producție video cu AI, poze de produs, editare video, agenți AI și CRM.",
   eyebrow: ["Prețuri clare", "Fără costuri ascunse"],
   title: ["Cât", "costă?"],
   lead: "Aici găsești prețurile de pornire pentru fiecare serviciu. După o discuție scurtă și gratuită primești o ofertă exactă, cu preț, termen și tot ce include.",
@@ -37,6 +41,7 @@ const RO = {
   popular: "Cel mai ales",
   choose: "Cere ofertă",
   details: "Detalii despre serviciu",
+  more: "Vezi tot ce include",
   note: "Prețurile sunt finale: firma nu este plătitoare de TVA, deci nu se adaugă TVA. Sunt prețuri de pornire, orientative. Prețul final depinde de ce ai nevoie și îl primești în scris, în ofertă, înainte de orice plată. Bugetul pentru reclame plătite (Facebook, Google, TikTok) nu e inclus și se plătește separat, direct platformei.",
   groups: [
     {
@@ -64,15 +69,51 @@ const RO = {
       ],
     },
     {
-      icon: "camera",
+      icon: "film",
       color: "pink",
-      title: "Poze, clipuri și editare video",
+      title: "Producție video cu AI",
+      sub: "Preț pe secundă de video final livrat. Prețul final depinde de complexitatea proiectului.",
+      service: "foto-video-produs-ai",
+      items: [
+        { name: "Video de produs", type: "ai", price: "2 lei", unit: "/ secundă", text: "Videoclipuri profesionale dedicate prezentării produselor, ideale pentru magazine online, social media și campanii de promovare.", items: ["Generarea imaginilor de referință cu AI", "Animarea și prezentarea produsului", "Crearea decorurilor și fundalurilor personalizate", "Mișcări profesionale de cameră", "Efecte vizuale și tranziții", "Muzică de fundal cu drepturi de utilizare comercială", "Integrarea logo-ului companiei", "Montaj video", "Export în format vertical, orizontal sau pătrat"] },
+        { name: "Video publicitar", type: "ai", price: "3 lei", unit: "/ secundă", popular: true, text: "Videoclipuri publicitare concepute pentru promovarea produselor, serviciilor și ofertelor comerciale, adaptate publicului țintă.", items: ["Dezvoltarea conceptului creativ", "Realizarea scenariului publicitar", "Crearea unui hook pentru captarea atenției", "Generarea personajelor și decorurilor cu AI", "Prezentarea produselor sau serviciilor", "Dialoguri, voce narativă sau avataruri AI", "Evidențierea avantajelor comerciale", "Efecte vizuale și sonore", "Muzică de fundal cu drepturi de utilizare comercială", "Subtitrări și elemente grafice", "Integrarea identității vizuale a companiei", "Call-to-action (CTA)", "Montaj video profesional", "Export optimizat pentru Facebook, Instagram, TikTok, YouTube sau website"] },
+        { name: "Video de prezentare a companiei", type: "ai", price: "3 lei", unit: "/ secundă", text: "Videoclipuri corporate destinate prezentării companiilor, activităților, serviciilor și valorilor acestora.", items: ["Dezvoltarea conceptului de prezentare", "Realizarea scenariului", "Generarea imaginilor și secvențelor video cu AI", "Prezentarea activității companiei", "Prezentarea produselor și serviciilor", "Integrarea materialelor furnizate de client", "Voce narativă profesională", "Animații și elemente grafice", "Integrarea logo-ului și identității vizuale", "Muzică de fundal cu drepturi de utilizare comercială", "Subtitrări", "Montaj și postproducție", "Export video în formatul solicitat"] },
+        { name: "Videoclip muzical", type: "ai", price: "4 lei", unit: "/ secundă", text: "Videoclipuri muzicale originale realizate cu ajutorul inteligenței artificiale, adaptate mesajului, ritmului și atmosferei piesei muzicale furnizate de client.", items: ["Dezvoltarea conceptului artistic", "Realizarea scenariului vizual", "Crearea personajelor", "Generarea locațiilor și decorurilor", "Generarea imaginilor de referință", "Realizarea secvențelor video cu AI", "Menținerea continuității vizuale a personajelor", "Sincronizarea secvențelor cu piesa muzicală", "Sincronizarea buzelor cu vocea, unde este necesar și fezabil", "Efecte vizuale și tranziții cinematografice", "Corecții de culoare", "Montaj și postproducție", "Integrarea numelui artistului și a titlului piesei", "Export optimizat pentru YouTube și platformele de social media"] },
+        { name: "Producție video cinematică, filme și microdrame", type: "ai", price: "5 lei", unit: "/ secundă", text: "Producții video complexe, realizate cu ajutorul inteligenței artificiale, dedicate scurtmetrajelor, filmelor, serialelor, microdramelor și reclamelor cinematografice.", items: ["Dezvoltarea conceptului cinematografic", "Realizarea scenariului și a structurii narative", "Construirea poveștii și a personajelor", "Realizarea storyboardului", "Generarea personajelor și a locațiilor", "Crearea imaginilor de referință pentru fiecare scenă", "Realizarea secvențelor video cu AI", "Dialoguri între personaje", "Sincronizarea buzelor cu dialogul, unde este necesar și fezabil", "Menținerea continuității personajelor, decorurilor și acțiunii", "Cadre și mișcări cinematografice de cameră", "Efecte vizuale speciale", "Design sonor și efecte audio", "Muzică cu drepturi de utilizare comercială", "Corecții de culoare și stilizare cinematografică", "Montaj video complex", "Subtitrări, titluri și elemente grafice", "Postproducție și export final"] },
+      ],
+      conditions: {
+        title: "Condiții generale pentru producția video cu AI",
+        items: [
+          "Tarifele sunt calculate în funcție de durata videoclipului final livrat.",
+          "Prețurile afișate sunt tarife de pornire.",
+          "Prețul final se stabilește în funcție de complexitatea proiectului, numărul de personaje, locații, efecte speciale și cerințele clientului.",
+          "Numărul de revizii incluse se stabilește în oferta comercială.",
+          "Modificările suplimentare față de scenariul aprobat se tarifează separat.",
+          "Pentru contractele recurente și proiectele de volum se oferă tarife personalizate.",
+          "Materialele furnizate de client trebuie să dețină drepturile necesare de utilizare.",
+          "Termenul de livrare se stabilește individual pentru fiecare proiect.",
+        ],
+      },
+    },
+    {
+      icon: "camera",
+      color: "purple",
+      title: "Poze de produs și editare video",
       sub: "Pe proiect sau ca pachet lunar.",
       service: "foto-video-produs-ai",
       items: [
         { name: "Poze de produs cu AI", type: "ai", price: "600 lei", text: "Imagini de prezentare și lifestyle, fără ședință foto.", items: ["10 imagini pentru un produs", "Pentru site, magazin și reclame", "2 runde de modificări", "Livrare în 7 zile lucrătoare"] },
-        { name: "Clip de produs cu AI", type: "ai", price: "150 lei", unit: "/ clip", text: "Clip de produs pentru reclame și rețele sociale.", items: ["15–30 de secunde sau mai lung, la cerere", "Format vertical și orizontal", "Muzică și text pe ecran", "Livrare în 7 zile lucrătoare"] },
         { name: "Editare video", type: "video", price: "25 lei", unit: "/ minut", text: "Din materialele tale facem clipuri pentru Reels, TikTok, Shorts și YouTube.", items: ["Preț pe minut de video final", "Subtitrări și text pe ecran", "Muzică, tranziții și corecție de culoare"] },
+      ],
+    },
+    {
+      icon: "bot",
+      color: "purple",
+      title: "Dezvoltare și implementare agenți AI personalizați",
+      sub: "Prețul se stabilește în funcție de funcționalități și complexitate.",
+      service: "agenti-ai",
+      items: [
+        { name: "Agenți AI personalizați", type: "agenti", price: "990 lei", unit: "/ implementare", cta: "Solicită o ofertă personalizată", text: "Agenți AI construiți pe afacerea ta, care răspund clienților, vând, preiau comenzi și programări și automatizează munca repetitivă.", items: ["Agenți AI pentru vânzări", "Agenți AI pentru relații cu clienții", "Agenți AI pentru WhatsApp", "Agenți AI pentru email", "Agenți AI pentru preluarea comenzilor", "Agenți AI pentru ofertare și contracte", "Agenți AI pentru programări", "Agenți AI vocali", "Automatizarea proceselor de business"] },
       ],
     },
     {
@@ -99,7 +140,7 @@ const RO = {
 
 const EN: typeof RO = {
   metaTitle: "Pricing",
-  metaDescription: "Starting prices for websites, online stores, social media management, product photos and videos, video editing and CRM.",
+  metaDescription: "Starting prices for websites, online stores, social media management, AI video production, product photos, video editing, AI agents and CRM.",
   eyebrow: ["Clear pricing", "No hidden costs"],
   title: ["How much does it", "cost?"],
   lead: "Here are the starting prices for every service. After a short, free call you get an exact proposal with price, timeline and everything that's included.",
@@ -107,6 +148,7 @@ const EN: typeof RO = {
   popular: "Most chosen",
   choose: "Get a quote",
   details: "Service details",
+  more: "See everything included",
   note: "Prices are final: the company is not VAT-registered, so no VAT is added. They are indicative starting prices. The final price depends on what you need, and you get it in writing, in the proposal, before any payment. Paid ad budgets (Facebook, Google, TikTok) are not included and are paid separately, directly to the platform.",
   groups: [
     {
@@ -134,15 +176,51 @@ const EN: typeof RO = {
       ],
     },
     {
-      icon: "camera",
+      icon: "film",
       color: "pink",
-      title: "Photos, videos and video editing",
+      title: "AI video production",
+      sub: "Priced per second of final delivered video. The final price depends on the project's complexity.",
+      service: "foto-video-produs-ai",
+      items: [
+        { name: "Product video", type: "ai", price: "€0.40", unit: "/ second", text: "Professional videos that showcase your products, ideal for online stores, social media and promotional campaigns.", items: ["AI-generated reference images", "Product animation and presentation", "Custom sets and backgrounds", "Professional camera movements", "Visual effects and transitions", "Background music licensed for commercial use", "Company logo integration", "Video editing", "Export in vertical, horizontal or square format"] },
+        { name: "Advertising video", type: "ai", price: "€0.60", unit: "/ second", popular: true, text: "Ad videos designed to promote products, services and commercial offers, tailored to your target audience.", items: ["Creative concept development", "Ad script writing", "An attention-grabbing hook", "AI-generated characters and sets", "Product or service presentation", "Dialogue, voice-over or AI avatars", "Highlighting the commercial benefits", "Visual and sound effects", "Background music licensed for commercial use", "Subtitles and graphic elements", "Company visual identity integration", "Call-to-action (CTA)", "Professional video editing", "Export optimised for Facebook, Instagram, TikTok, YouTube or website"] },
+        { name: "Company presentation video", type: "ai", price: "€0.60", unit: "/ second", text: "Corporate videos that present companies, their activities, services and values.", items: ["Presentation concept development", "Script writing", "AI-generated images and video sequences", "Presentation of the company's activity", "Presentation of products and services", "Integration of client-supplied materials", "Professional voice-over", "Animations and graphic elements", "Logo and visual identity integration", "Background music licensed for commercial use", "Subtitles", "Editing and post-production", "Video export in the requested format"] },
+        { name: "Music video", type: "ai", price: "€0.80", unit: "/ second", text: "Original music videos made with artificial intelligence, matched to the message, rhythm and mood of the track supplied by the client.", items: ["Artistic concept development", "Visual script", "Character creation", "AI-generated locations and sets", "AI-generated reference images", "AI video sequences", "Visual continuity of the characters", "Sequences synced to the music track", "Lip sync to the vocals, where needed and feasible", "Visual effects and cinematic transitions", "Colour correction", "Editing and post-production", "Artist name and track title integration", "Export optimised for YouTube and social media platforms"] },
+        { name: "Cinematic video production, films and micro-dramas", type: "ai", price: "€1", unit: "/ second", text: "Complex video productions made with artificial intelligence, for short films, films, series, micro-dramas and cinematic commercials.", items: ["Cinematic concept development", "Script and narrative structure", "Story and character building", "Storyboard", "AI-generated characters and locations", "Reference images for every scene", "AI video sequences", "Dialogue between characters", "Lip sync to the dialogue, where needed and feasible", "Continuity of characters, sets and action", "Cinematic shots and camera movements", "Special visual effects", "Sound design and audio effects", "Music licensed for commercial use", "Colour grading and cinematic styling", "Complex video editing", "Subtitles, titles and graphic elements", "Post-production and final export"] },
+      ],
+      conditions: {
+        title: "General terms for AI video production",
+        items: [
+          "Rates are calculated based on the length of the final delivered video.",
+          "The prices shown are starting rates.",
+          "The final price depends on the project's complexity, the number of characters, locations, special effects and the client's requirements.",
+          "The number of included revisions is set in the commercial proposal.",
+          "Additional changes to the approved script are charged separately.",
+          "Custom rates are available for recurring contracts and volume projects.",
+          "Materials supplied by the client must carry the necessary usage rights.",
+          "The delivery time is set individually for each project.",
+        ],
+      },
+    },
+    {
+      icon: "camera",
+      color: "purple",
+      title: "Product photos and video editing",
       sub: "Per project or as a monthly package.",
       service: "foto-video-produs-ai",
       items: [
         { name: "AI product photos", type: "ai", price: "€120", text: "Product and lifestyle images, without a photo shoot.", items: ["10 images for one product", "For website, store and ads", "2 rounds of changes", "Delivered in 7 working days"] },
-        { name: "AI product video", type: "ai", price: "€30", unit: "/ video", text: "A product video for ads and social media.", items: ["15–30 seconds, or longer on request", "Vertical and horizontal format", "Music and on-screen text", "Delivered in 7 working days"] },
         { name: "Video editing", type: "video", price: "€5", unit: "/ minute", text: "We turn your footage into videos for Reels, TikTok, Shorts and YouTube.", items: ["Price per minute of final video", "Subtitles and on-screen text", "Music, transitions and colour correction"] },
+      ],
+    },
+    {
+      icon: "bot",
+      color: "purple",
+      title: "Development and deployment of custom AI agents",
+      sub: "The price depends on the features and complexity.",
+      service: "agenti-ai",
+      items: [
+        { name: "Custom AI agents", type: "agenti", price: "€200", unit: "/ deployment", cta: "Request a custom quote", text: "AI agents built around your business that answer customers, sell, take orders and bookings and automate repetitive work.", items: ["Sales AI agents", "Customer service AI agents", "WhatsApp AI agents", "Email AI agents", "Order-taking AI agents", "Quote and contract AI agents", "Booking AI agents", "Voice AI agents", "Business process automation"] },
       ],
     },
     {

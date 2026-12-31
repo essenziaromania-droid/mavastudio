@@ -44,6 +44,7 @@ export const PROJECT_TYPES = [
   { value: "ecommerce", label: "Magazin online", labelEn: "Online store", icon: "cart" },
   { value: "saas", label: "Platformă SaaS", labelEn: "SaaS platform", icon: "database" },
   { value: "crm", label: "CRM & Automatizări", labelEn: "CRM & Automation", icon: "users" },
+  { value: "agenti", label: "Agenți AI", labelEn: "AI agents", icon: "bot" },
   { value: "ai", label: "Foto & Video AI", labelEn: "AI Photo & Video", icon: "sparkles" },
   { value: "video", label: "Editare Video", labelEn: "Video Editing", icon: "play" },
   { value: "social", label: "Social Media", labelEn: "Social Media", icon: "megaphone" },

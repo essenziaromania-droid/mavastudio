@@ -12,10 +12,10 @@ import { localePath } from "@/lib/i18n";
 const T = {
   ro: {
     metaTitle: "Servicii",
-    metaDescription: "Website-uri, platforme SaaS, CRM & automatizări, foto & video de produs cu AI, editare video și administrare social media.",
+    metaDescription: "Website-uri, platforme SaaS, CRM & automatizări, agenți AI personalizați, producție video cu AI, poze de produs, editare video și administrare social media.",
     eyebrow: "Tot ce îi trebuie afacerii tale în online",
     title: ["Serviciile", "noastre"],
-    lead: "Îți facem site-ul sau magazinul online, pozele și clipurile de produs și postările pe rețelele sociale, iar când ai nevoie, îți construim și programe pentru firmă. Le poți lua separat sau împreună.",
+    lead: "Îți facem site-ul sau magazinul online, pozele de produs, videoclipurile cu AI și postările pe rețelele sociale, iar când ai nevoie, îți construim agenți AI și programe pentru firmă. Le poți lua separat sau împreună.",
     mock: { title: ["Idei. Strategie.", "Rezultate reale."], sub: "Partenerul tău pentru creștere digitală.", cta: "Pornește un proiect →", phone: "Soluții digitale pentru afaceri moderne.", phoneCta: "Pornește un proiect", growth: ["Branduri", "care cresc", "online"] },
     services: ["Serviciile noastre", "Soluții digitale complete, adaptate nevoilor afacerii tale."],
     more: "Află mai mult",
@@ -48,10 +48,10 @@ const T = {
   },
   en: {
     metaTitle: "Services",
-    metaDescription: "Websites, SaaS platforms, CRM & automation, AI product photo & video, video editing and social media management.",
+    metaDescription: "Websites, SaaS platforms, CRM & automation, custom AI agents, AI video production, product photos, video editing and social media management.",
     eyebrow: "Everything your business needs online",
     title: ["Our", "services"],
-    lead: "We build your website or online store, create your product photos and videos and run your social media, and when you need it, we build software for your company too. Take them separately or together.",
+    lead: "We build your website or online store, create your product photos and AI videos and run your social media, and when you need it, we build AI agents and software for your company too. Take them separately or together.",
     mock: { title: ["Ideas. Strategy.", "Real results."], sub: "Your partner for digital growth.", cta: "Start a project →", phone: "Digital solutions for modern businesses.", phoneCta: "Start a project", growth: ["Brands", "growing", "online"] },
     services: ["Our services", "Complete digital solutions, tailored to your business needs."],
     more: "Learn more",

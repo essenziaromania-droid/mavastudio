@@ -144,12 +144,12 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
   );
 }
 
-export function HeroButtons({ secondary, secondaryHref = "/proiecte", locale = "ro" }: { secondary?: string; secondaryHref?: string; locale?: Locale }) {
+export function HeroButtons({ primary, primaryHref = "/incepe-un-proiect", secondary, secondaryHref = "/proiecte", locale = "ro" }: { primary?: string; primaryHref?: string; secondary?: string; secondaryHref?: string; locale?: Locale }) {
   const t = SECTION_T[locale];
   return (
     <div className="mt-8 flex flex-wrap gap-4">
-      <Link href={localePath("/incepe-un-proiect", locale)} className="btn-primary !px-7 !py-4">
-        {t.start} <ArrowRight className="h-4 w-4" />
+      <Link href={localePath(primaryHref, locale)} className="btn-primary !px-7 !py-4">
+        {primary ?? t.start} <ArrowRight className="h-4 w-4" />
       </Link>
       <Link href={localePath(secondaryHref, locale)} className="btn-outline !px-6 !py-[14px]">
         <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-brand-blue">

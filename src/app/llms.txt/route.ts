@@ -14,9 +14,9 @@ export async function GET() {
   const body = [
     "# MAVA Studio",
     "",
-    "> Studio digital din România, condus de fondatorul Marius Ungureanu. Construiește site-uri de prezentare, landing page-uri și magazine online, creează poze și clipuri de produs cu AI, editează video, administrează social media și dezvoltă CRM-uri, automatizări și aplicații web pentru afaceri mici și mijlocii. Lucrează cu clienți din România și din străinătate.",
+    "> Studio digital din România, condus de fondatorul Marius Ungureanu. Construiește site-uri de prezentare, landing page-uri și magazine online, creează poze de produs și producții video cu AI (reclame, prezentări de firmă, videoclipuri muzicale, filme și microdrame), editează video, administrează social media, dezvoltă agenți AI personalizați și CRM-uri, automatizări și aplicații web pentru afaceri mici și mijlocii. Lucrează cu clienți din România și din străinătate.",
     "",
-    "Prețuri de pornire (lei, firma nu este plătitoare de TVA): landing page de la 1.000 lei, site de prezentare de la 3.000 lei, magazin online de la 6.000 lei, administrare social media de la 1.500 lei/lună, editare video de la 25 lei/minut, CRM de la 10.000 lei, platformă web de la 25.000 lei, mentenanță site 500 lei/lună. Răspuns la cereri în 24 de ore lucrătoare.",
+    "Prețuri de pornire (lei, firma nu este plătitoare de TVA): landing page de la 1.000 lei, site de prezentare de la 3.000 lei, magazin online de la 6.000 lei, administrare social media de la 1.500 lei/lună, producție video cu AI de la 2 lei/secundă (video de produs 2 lei/s, video publicitar și de prezentare a companiei 3 lei/s, videoclip muzical 4 lei/s, producție cinematică, filme și microdrame 5 lei/s), poze de produs cu AI de la 600 lei, editare video de la 25 lei/minut, agenți AI personalizați de la 990 lei/implementare, CRM de la 10.000 lei, platformă web de la 25.000 lei, mentenanță site 500 lei/lună. Răspuns la cereri în 24 de ore lucrătoare.",
     "",
     "## Pagini principale",
     `- [Prima pagină](${u("/")}): ce face MAVA Studio și pentru cine`,

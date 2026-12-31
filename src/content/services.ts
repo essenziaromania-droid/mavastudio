@@ -26,9 +26,11 @@ export type Service = {
   title: { before: string; highlight: string; after?: string };
   lead: string;
   sublead?: string;
+  /** Butonul principal din antet; implicit „Începe un proiect”. */
+  primary?: { label: string; href: string };
   secondary: { label: string; href: string };
   stats: { value: string; label: string }[];
-  hero: "video" | "ai" | "crm" | "saas" | "website" | "social";
+  hero: "video" | "ai" | "crm" | "saas" | "website" | "social" | "agents";
   sections: ServiceSection[];
   cta: { title: string; text: string; button: string };
   metaDescription: string;
@@ -251,6 +253,69 @@ export const SERVICES: Service[] = [
     cta: { title: "Gata să-ți organizezi afacerea mai bine?", text: "Construiește un sistem CRM adaptat perfect nevoilor tale.", button: "Programează o consultație gratuită" },
   },
   {
+    slug: "agenti-ai",
+    category: "agenti",
+    menuTitle: "Agenți AI personalizați",
+    icon: "bot",
+    color: "purple",
+    short: "Dezvoltăm și implementăm agenți AI care vând, răspund clienților, preiau comenzi și programări și automatizează procesele firmei.",
+    eyebrow: ["Servicii", "Agenți AI", "Automatizări"],
+    title: { before: "Dezvoltare și implementare", highlight: "agenți AI personalizați" },
+    lead: "Agenți AI construiți pe afacerea ta, care răspund clienților, vând, preiau comenzi și programări și fac munca repetitivă în locul tău, pe WhatsApp, e-mail, site sau telefon.",
+    sublead: "Fiecare agent e configurat pe produsele, prețurile și regulile firmei tale și e conectat cu instrumentele pe care le folosești deja.",
+    primary: { label: "Solicită o ofertă personalizată", href: "/incepe-un-proiect?serviciu=agenti" },
+    secondary: { label: "Ce poate face un agent AI", href: "#module" },
+    stats: [
+      { value: "24/7", label: "Răspunsuri non-stop" },
+      { value: "100%", label: "Configurat pe afacerea ta" },
+      { value: "990 lei", label: "Preț de pornire" },
+    ],
+    hero: "agents",
+    metaDescription: "Agenți AI personalizați pentru vânzări, relații cu clienții, WhatsApp, e-mail, comenzi, oferte și contracte, programări, agenți vocali și automatizarea proceselor. De la 990 lei/implementare.",
+    sections: [
+      {
+        type: "cards",
+        title: "Ce agenți AI realizăm",
+        sub: "Alegi unul sau mai mulți agenți, în funcție de ce vrei să automatizezi în firmă.",
+        columns: 3,
+        items: [
+          { icon: "trending", color: "blue", title: "Agenți AI pentru vânzări", text: "Răspund la întrebări despre produse, recomandă oferta potrivită și duc clientul până la comandă." },
+          { icon: "headphones", color: "purple", title: "Agenți AI pentru relații cu clienții", text: "Preiau întrebările frecvente, reclamațiile și cererile de informații, oricând, în câteva secunde." },
+          { icon: "chat", color: "green", title: "Agenți AI pentru WhatsApp", text: "Conversații naturale cu clienții direct pe WhatsApp, cu predare către tine când e nevoie." },
+          { icon: "mail", color: "blue", title: "Agenți AI pentru e-mail", text: "Citesc, sortează și răspund la e-mailuri, după regulile și tonul firmei tale." },
+          { icon: "cart", color: "pink", title: "Agenți AI pentru preluarea comenzilor", text: "Preiau comenzile complet, verifică datele și le trimit în magazinul sau programul tău." },
+          { icon: "file", color: "purple", title: "Agenți AI pentru ofertare și contracte", text: "Pregătesc oferte și contracte pe baza datelor clientului, gata de trimis spre semnare." },
+          { icon: "calendar", color: "green", title: "Agenți AI pentru programări", text: "Găsesc un loc liber în calendar, fac programarea și trimit reamintiri clienților." },
+          { icon: "mic", color: "pink", title: "Agenți AI vocali", text: "Răspund la telefon cu voce naturală, preiau cereri și programări și te anunță ce s-a discutat." },
+          { icon: "workflow", color: "blue", title: "Automatizarea proceselor de business", text: "Legăm aplicațiile între ele și scăpăm firma de sarcinile repetitive făcute manual." },
+        ],
+      },
+      {
+        type: "why",
+        title: "De ce un agent AI",
+        sub: "Mai mult timp pentru tine, răspunsuri mai rapide pentru clienți.",
+        items: [
+          { icon: "clock", color: "blue", title: "Disponibil non-stop", text: "Clienții primesc răspuns și seara, în weekend și de sărbători." },
+          { icon: "zap", color: "purple", title: "Răspuns în câteva secunde", text: "Nu mai pierzi clienți pentru că au așteptat prea mult un răspuns." },
+          { icon: "repeat", color: "green", title: "Mai puțină muncă repetitivă", text: "Agentul face sarcinile de rutină, tu te ocupi de ce contează." },
+          { icon: "plug", color: "pink", title: "Conectat cu ce folosești deja", text: "Site, WhatsApp, e-mail, calendar, magazin online, CRM sau facturare." },
+        ],
+      },
+      {
+        type: "process",
+        title: STD_PROCESS_TITLE,
+        sub: "De la analiză la un agent AI care lucrează pentru tine.",
+        steps: [
+          { icon: "search", color: "blue", title: "Analiză", text: "Aflăm ce vrei să automatizezi, cum lucrezi acum și ce reguli trebuie să respecte agentul." },
+          { icon: "pencil", color: "purple", title: "Configurare", text: "Construim agentul pe informațiile firmei: produse, prețuri, întrebări frecvente, ton." },
+          { icon: "plug", color: "pink", title: "Integrare și testare", text: "Îl conectăm la canalele și aplicațiile tale și îl testăm împreună înainte de lansare." },
+          { icon: "bars", color: "green", title: "Lansare și ajustări", text: "Pornim agentul, urmărim conversațiile și îl îmbunătățim pe baza rezultatelor." },
+        ],
+      },
+    ],
+    cta: { title: "Vrei un agent AI pentru afacerea ta?", text: "Prețul pornește de la 990 lei/implementare și se stabilește în funcție de funcționalități și complexitate.", button: "Solicită o ofertă personalizată" },
+  },
+  {
     slug: "foto-video-produs-ai",
     category: "ai",
     menuTitle: "Foto & video de produs cu AI",
@@ -281,6 +346,19 @@ export const SERVICES: Service[] = [
           { icon: "play", color: "red", title: "Video de produs", text: "Clipuri scurte și dinamice care evidențiază beneficiile produsului tău." },
           { icon: "hash", color: "green", title: "Conținut pentru social media", text: "Reels, stories și postări creative adaptate pentru fiecare platformă." },
           { icon: "layers", color: "blue", title: "Bannere și materiale grafice", text: "Vizualuri pentru homepage, campanii sau newslettere, în stilul brandului tău." },
+        ],
+      },
+      {
+        type: "cards",
+        title: "Producție video cu AI",
+        sub: "Cinci tipuri de video, cu preț pe secundă de video final livrat. Detaliile complete sunt pe pagina Prețuri.",
+        columns: 3,
+        items: [
+          { icon: "box", color: "blue", title: "Video de produs", text: "Prezentarea produselor pentru magazine online, social media și campanii. De la 2 lei/secundă." },
+          { icon: "megaphone", color: "purple", title: "Video publicitar", text: "Reclame cu concept, scenariu, hook și call-to-action, adaptate publicului țintă. De la 3 lei/secundă." },
+          { icon: "building", color: "green", title: "Video de prezentare a companiei", text: "Prezentarea firmei, a activității, serviciilor și valorilor ei. De la 3 lei/secundă." },
+          { icon: "music", color: "pink", title: "Videoclip muzical", text: "Videoclipuri originale, sincronizate cu piesa ta, cu personaje și decoruri create cu AI. De la 4 lei/secundă." },
+          { icon: "film", color: "red", title: "Producție cinematică, filme și microdrame", text: "Scurtmetraje, seriale, microdrame și reclame cinematografice, cu poveste și personaje. De la 5 lei/secundă." },
         ],
       },
       { type: "before-after", title: "Exemple de rezultate", sub: "Vezi cum transformăm produse obișnuite în materiale vizuale de impact.", items: [{ product: "serum" }, { product: "sneaker" }, { product: "cream" }] },

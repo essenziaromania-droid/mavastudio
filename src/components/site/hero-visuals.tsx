@@ -1,4 +1,4 @@
-import { BarChart3, Play, Zap, Heart, MessageCircle, Send } from "lucide-react";
+import { BarChart3, Play, Zap, Heart, MessageCircle, Send, Bot, CalendarCheck, Mail, Mic } from "lucide-react";
 import {
   AIBadge, Bottle, DashboardScreen, EditorToolbar, FloatCard, GrowthBadge, Laptop, Phone, PhoneDashboard, SocialClip,
   VideoEditorScreen, WebsiteScreen,
@@ -16,6 +16,16 @@ const H = {
     calendar: ["Calendar editorial", "aprobat de tine"],
     crm: { title: "Totul sub control.", sub: "Clienți, proiecte, venituri și mai mult, într-un singur loc.", cta: "Accesează CRM" },
     saas: { title: "Proiectele mele", sub: "Platformă SaaS · Aplicație mobilă · Integrare API", cta: "Deschide" },
+    agent: {
+      name: "Asistent MAVA", status: "online acum",
+      chat: [
+        ["c", "Bună! Mai aveți serumul în stoc?"],
+        ["a", "Da, îl avem! Vi-l pot trimite mâine prin curier. Doriți să plasez comanda?"],
+        ["c", "Da, vă rog."],
+        ["a", "Gata ✅ Comanda #1048 e înregistrată. Primiți confirmarea pe e-mail."],
+      ],
+      booked: ["Programare făcută", "Joi, 10:30"], mail: ["E-mail răspuns", "în 12 secunde"], voice: ["Agent vocal", "apel preluat"], always: ["Răspunde", "non-stop,", "24/7"],
+    },
   },
   en: {
     web: ["More", "customers", "from online"],
@@ -26,6 +36,16 @@ const H = {
     calendar: ["Content calendar", "approved by you"],
     crm: { title: "Everything under control.", sub: "Clients, projects, revenue and more, all in one place.", cta: "Open CRM" },
     saas: { title: "My projects", sub: "SaaS platform · Mobile app · API integration", cta: "Open" },
+    agent: {
+      name: "MAVA Assistant", status: "online now",
+      chat: [
+        ["c", "Hi! Is the serum still in stock?"],
+        ["a", "Yes, it is! I can ship it tomorrow by courier. Shall I place the order?"],
+        ["c", "Yes, please."],
+        ["a", "Done ✅ Order #1048 is confirmed. You'll get the confirmation by email."],
+      ],
+      booked: ["Appointment booked", "Thursday, 10:30"], mail: ["Email answered", "in 12 seconds"], voice: ["Voice agent", "call answered"], always: ["Replies", "around the", "clock, 24/7"],
+    },
   },
 };
 type L = { lang?: Locale };
@@ -136,6 +156,46 @@ export function SocialHero({ lang = "ro" }: L) {
   );
 }
 
+export function AgentsHero({ lang = "ro" }: L) {
+  const t = H[lang].agent;
+  return (
+    <div className="relative mx-auto w-full max-w-[600px] pb-6 pt-10">
+      <Orbs />
+      <div className="relative flex justify-center">
+        <Phone className="h-[460px] w-[46%] sm:h-[500px]">
+          <div className="flex h-full flex-col bg-[#F4F2FF] pt-6 text-ink">
+            <div className="flex items-center gap-2 bg-white px-3 py-2.5 shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gradient text-white"><Bot className="h-4 w-4" /></span>
+              <div className="leading-tight"><div className="text-[10px] font-bold">{t.name}</div><div className="text-[8px] text-emerald-600">● {t.status}</div></div>
+            </div>
+            <div className="flex flex-1 flex-col justify-end gap-2 p-3">
+              {t.chat.map(([who, text], i) => (
+                <div key={i} className={who === "c" ? "ml-auto max-w-[82%] rounded-2xl rounded-br-sm bg-white px-2.5 py-1.5 text-[9px] shadow-sm" : "mr-auto max-w-[86%] rounded-2xl rounded-bl-sm bg-brand-gradient px-2.5 py-1.5 text-[9px] text-white"}>
+                  {text}
+                </div>
+              ))}
+            </div>
+            <div className="m-3 mt-0 flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[8px] text-muted"><span className="flex-1">…</span><Send className="h-3 w-3 text-brand-blue" /></div>
+          </div>
+        </Phone>
+      </div>
+      <FloatCard className="left-0 top-[16%] flex items-center gap-2 rotate-[-4deg]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><CalendarCheck className="h-5 w-5" /></div>
+        <span className="text-[11px] font-bold leading-tight text-ink">{t.booked[0]}<br /><span className="font-medium text-body">{t.booked[1]}</span></span>
+      </FloatCard>
+      <FloatCard className="bottom-[22%] left-[2%] flex items-center gap-2 rotate-[3deg]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-brand-blue"><Mail className="h-5 w-5" /></div>
+        <span className="text-[11px] font-bold leading-tight text-ink">{t.mail[0]}<br /><span className="font-medium text-body">{t.mail[1]}</span></span>
+      </FloatCard>
+      <FloatCard className="bottom-[8%] right-0 flex items-center gap-2 rotate-[-3deg]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600"><Mic className="h-5 w-5" /></div>
+        <span className="text-[11px] font-bold leading-tight text-ink">{t.voice[0]}<br /><span className="font-medium text-body">{t.voice[1]}</span></span>
+      </FloatCard>
+      <GrowthBadge className="-right-2 top-0" lines={t.always} lang={lang} />
+    </div>
+  );
+}
+
 export function ServiceHeroVisual({ type, lang = "ro" }: { type: string } & L) {
   switch (type) {
     case "video": return <VideoHero lang={lang} />;
@@ -144,6 +204,7 @@ export function ServiceHeroVisual({ type, lang = "ro" }: { type: string } & L) {
     case "social": return <SocialHero lang={lang} />;
     case "crm": return <DashboardHero variant="crm" phone={H[lang].crm} lang={lang} />;
     case "saas": return <DashboardHero variant="saas" phone={H[lang].saas} lang={lang} />;
+    case "agents": return <AgentsHero lang={lang} />;
     default: return <DashboardHero lang={lang} />;
   }
 }

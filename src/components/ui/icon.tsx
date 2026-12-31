@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Lightbulb, Star, Handshake, Rocket, Mail, Phone, MapPin, Clock, MessageCircle, Calendar, Headphones,
   Diamond, TrendingUp, Gem, Scissors, Upload, Send, Crown, Package, CheckCircle2, Heart, Award, Smartphone, Bot,
   Workflow, Bell, Receipt, Briefcase, LineChart, Building2, Globe2, Palette, Film, Type, Wallet, Shield, Repeat, Timer, Coins,
-  Youtube, Linkedin, Facebook,
+  Youtube, Linkedin, Facebook, Mic,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const icons: Record<string, LucideIcon> = {
   upload: Upload, send: Send, crown: Crown, package: Package, check: CheckCircle2, heart: Heart, award: Award,
   smartphone: Smartphone, bot: Bot, workflow: Workflow, bell: Bell, receipt: Receipt, briefcase: Briefcase, linechart: LineChart,
   building: Building2, world: Globe2, palette: Palette, film: Film, type: Type, wallet: Wallet, shieldplain: Shield,
-  repeat: Repeat, timer: Timer, coins: Coins, youtube: Youtube, linkedin: Linkedin, facebook: Facebook,
+  repeat: Repeat, timer: Timer, coins: Coins, youtube: Youtube, linkedin: Linkedin, facebook: Facebook, mic: Mic,
 };
 
 export type IconName = keyof typeof icons;
